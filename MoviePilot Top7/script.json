@@ -1,0 +1,13 @@
+{
+  "name": "MoviePilot Top7",
+  "icon": "square.stack.3d.up.fill",
+  "color": "#5E5CE6",
+  "version": "1.0.0",
+  "description": "Native iOS widget that ranks MoviePilot subscriptions by upcoming episodes, season finales, ratings and region, then renders a poster stack with a countdown list — entirely on device.",
+  "localizedNames": {
+    "zh": "MoviePilot Top7"
+  },
+  "localizedDescriptions": {
+    "zh": "纯原生渲染的 MoviePilot 订阅小组件：按待播、季终、评分与地区加权选出 Top7，用 SwiftUI 绘制海报堆叠与倒计时列表，无需后端出图。"
+  }
+}

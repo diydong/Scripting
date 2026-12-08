@@ -1,0 +1,11 @@
+.DS_Store
+*.tmp
+*.log
+node_modules/
+.env
+*.local.json
+config.json
+payload_cache.json
+media_meta_cache.json
+tmdb_meta.json
+posters/

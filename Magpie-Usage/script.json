@@ -1,0 +1,13 @@
+{
+  "name": "Magpie-Usage",
+  "icon": "chart.bar.xaxis",
+  "color": "#7C3AED",
+  "version": "1.0.0",
+  "description": "Magpie 网关供应商用量看板（支持按供应商拆分 Tokens / 费用 / 额度 / 请求数）",
+  "localizedNames": {
+    "zh": "Magpie 供应商用量"
+  },
+  "localizedDescriptions": {
+    "zh": "查看 Magpie 网关今日总览与各供应商用量分布"
+  }
+}

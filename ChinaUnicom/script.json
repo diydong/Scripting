@@ -1,0 +1,17 @@
+{
+  "name": "ChinaUnicom",
+  "icon": "antenna.radiowaves.left.and.right",
+  "color": "#E60012",
+  "version": "1.0.0",
+  "runInApp": true,
+  "entry": "index.tsx",
+  "description": "中国联通桌面小组件：兼容 10010v4 实时 / BoxJS / 手动 Cookie，默认与 Scriptable 统计口径一致",
+  "localizedNames": {
+    "en": "China Unicom",
+    "zh": "中国联通"
+  },
+  "localizedDescriptions": {
+    "en": "China Unicom widget for fee balance, data, voice minutes and points.",
+    "zh": "中国联通话费/流量/语音/积分桌面小组件，自动兼容 10010v4 与 BoxJS"
+  }
+}
