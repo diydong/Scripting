@@ -1,30 +1,30 @@
 {
-  "runInApp" : false,
+  "description" : "Magpie 网关供应商用量看板（支持按供应商拆分 Tokens \/ 费用 \/ 额度 \/ 请求数）",
+  "version" : "1.0.0",
+  "name" : "Magpie-Usage",
+  "iconImage" : null,
   "color" : "#7C3AED",
-  "remoteDefinitionId" : null,
   "localizedNames" : {
     "zh" : "Magpie 供应商用量"
   },
-  "version" : "1.0.0",
-  "permissions" : null,
-  "icon" : "chart.bar.xaxis",
-  "name" : "Magpie-Usage",
   "localizedDescriptions" : {
     "zh" : "查看 Magpie 网关今日总览与各供应商用量分布"
   },
-  "iconImage" : null,
-  "entry" : "index.tsx",
-  "description" : "Magpie 网关供应商用量看板（支持按供应商拆分 Tokens \/ 费用 \/ 额度 \/ 请求数）",
-  "contributors" : [
+  "icon" : "chart.bar.xaxis",
+  "intentInputTypes" : [
 
   ],
   "remoteResource" : {
     "url" : "https:\/\/github.com\/diydong\/Scripting\/raw\/refs\/heads\/main\/Magpie-Usage.scripting",
-    "autoUpdateInterval" : 1800,
-    "hash" : "c09d804bea056594ef59c8811217644a"
+    "hash" : "d434bd9db12e627443e8502a767e87d7",
+    "autoUpdateInterval" : 1800
   },
+  "entry" : "index.tsx",
+  "runInApp" : false,
+  "permissions" : null,
+  "remoteDefinitionId" : null,
   "author" : null,
-  "intentInputTypes" : [
+  "contributors" : [
 
   ]
 }

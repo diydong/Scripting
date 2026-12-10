@@ -10,7 +10,6 @@ import {
   Section,
   Spacer,
   Text,
-  TextField,
   VStack,
   Widget,
   useEffect,
@@ -59,10 +58,6 @@ function MainView() {
   const [period, setPeriod] = useState<MagpiePeriod>(() => getCachedData().period || "today")
   const [loading, setLoading] = useState(false)
   const [configured, setConfigured] = useState(() => hasMagpieConfig())
-  const [linkInput, setLinkInput] = useState(() => {
-    const cur = getMagpieConfig()
-    return cur.endpoint ? `${cur.endpoint}${cur.adminKey ? `/?k=${cur.adminKey}` : ""}` : ""
-  })
 
   const doRefresh = async (targetPeriod: MagpiePeriod = period) => {
     setLoading(true)
@@ -93,15 +88,14 @@ function MainView() {
 
     saveMagpieConfig(parsed.endpoint, finalKey)
     setConfigured(true)
-    setLinkInput(`${parsed.endpoint}/?k=${finalKey}`)
     await doRefresh(period)
   }
 
   const handleConfigure = async () => {
     const cur = getMagpieConfig()
-    const defaultVal =
-      linkInput.trim() ||
-      (cur.endpoint ? `${cur.endpoint}${cur.adminKey ? `/?k=${cur.adminKey}` : ""}` : "")
+    const defaultVal = cur.endpoint
+      ? `${cur.endpoint}${cur.adminKey ? `/?k=${cur.adminKey}` : ""}`
+      : ""
 
     try {
       const raw = await Dialog.prompt({
@@ -117,8 +111,8 @@ function MainView() {
       await applyLinkInput(raw)
     } catch (e: any) {
       await Dialog.alert({
-        title: "弹窗调用失败",
-        message: `请直接在下方输入框粘贴链接后点击“保存并测试”：\n${e?.message || String(e)}`,
+        title: "无法打开输入框",
+        message: `请重试；若持续失败，可把链接发我排查。\n${e?.message || String(e)}`,
       })
     }
   }
@@ -133,7 +127,6 @@ function MainView() {
     if (!ok) return
     clearMagpieConfig()
     setConfigured(false)
-    setLinkInput("")
     setData(getCachedData())
     Widget.reloadAll()
   }
@@ -191,22 +184,8 @@ function MainView() {
               {data.errorMessage}
             </Text>
           ) : null}
-          <TextField
-            title="管理台链接"
-            prompt="http://192.168.1.100:3430/?k=xxx"
-            value={linkInput}
-            onChanged={setLinkInput}
-            autocorrectionDisabled={true}
-            textInputAutocapitalization="never"
-          />
           <Button
-            title={loading ? "正在保存并连接..." : "保存并测试连接"}
-            systemImage="checkmark.circle.fill"
-            disabled={loading || !linkInput.trim()}
-            action={() => applyLinkInput(linkInput)}
-          />
-          <Button
-            title={configured ? "弹窗编辑管理台链接" : "弹窗粘贴管理台链接"}
+            title={configured ? "修改管理台链接" : "粘贴管理台链接并连接"}
             systemImage="link"
             action={handleConfigure}
           />

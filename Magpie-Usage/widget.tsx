@@ -269,6 +269,15 @@ function getConfigureURL(): string {
   }
 }
 
+/** 已配置时点击小组件：只打开看板，不弹配置框 */
+function getOpenURL(): string {
+  try {
+    return Script.createRunSingleURLScheme("Magpie-Usage", { from: "widget" })
+  } catch {
+    return "scripting://run_single/Magpie-Usage?from=widget"
+  }
+}
+
 function SmallMagpieWidget({ data }: { data: MagpieDashboardData }) {
   const top = data.providers[0]
   const unconfigured = data.status === "unconfigured"
@@ -278,7 +287,7 @@ function SmallMagpieWidget({ data }: { data: MagpieDashboardData }) {
       spacing={0}
       padding={{ top: 13, bottom: 12, leading: 14, trailing: 14 }}
       widgetBackground={THEME.bg}
-      widgetURL={unconfigured ? getConfigureURL() : undefined}
+      widgetURL={unconfigured ? getConfigureURL() : getOpenURL()}
     >
       <HStack spacing={5} alignment="center">
         <Image
@@ -614,7 +623,7 @@ function MediumMagpieWidget({ data }: { data: MagpieDashboardData }) {
       spacing={0}
       padding={{ top: 11, bottom: 11, leading: 13, trailing: 13 }}
       widgetBackground={THEME.bg}
-      widgetURL={unconfigured ? getConfigureURL() : undefined}
+      widgetURL={unconfigured ? getConfigureURL() : getOpenURL()}
     >
       {/* 整卡顶栏 */}
       <HStack spacing={5} alignment="center">
@@ -782,7 +791,7 @@ function LargeMagpieWidget({ data }: { data: MagpieDashboardData }) {
       spacing={4}
       padding={{ top: 12, bottom: 12, leading: 16, trailing: 16 }}
       widgetBackground={THEME.bg}
-      widgetURL={unconfigured ? getConfigureURL() : undefined}
+      widgetURL={unconfigured ? getConfigureURL() : getOpenURL()}
     >
       {/* 顶栏 */}
       <HStack spacing={6} alignment="center">
