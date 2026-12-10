@@ -5,6 +5,7 @@ import {
   HStack,
   Image,
   RoundedRectangle,
+  Script,
   Spacer,
   Text,
   VStack,
@@ -260,14 +261,24 @@ function ProviderRow({
   )
 }
 
+function getConfigureURL(): string {
+  try {
+    return Script.createRunSingleURLScheme("Magpie-Usage", { action: "configure", from: "widget" })
+  } catch {
+    return "scripting://run_single/Magpie-Usage?action=configure&from=widget"
+  }
+}
+
 function SmallMagpieWidget({ data }: { data: MagpieDashboardData }) {
   const top = data.providers[0]
+  const unconfigured = data.status === "unconfigured"
   return (
     <VStack
       alignment="leading"
       spacing={0}
       padding={{ top: 13, bottom: 12, leading: 14, trailing: 14 }}
       widgetBackground={THEME.bg}
+      widgetURL={unconfigured ? getConfigureURL() : undefined}
     >
       <HStack spacing={5} alignment="center">
         <Image
@@ -596,12 +607,14 @@ function MediumMagpieWidget({ data }: { data: MagpieDashboardData }) {
   const top3 = (data.models && data.models.length > 0 ? data.models : data.providers).slice(0, 3)
   const totalGroups = data.models && data.models.length > 0 ? data.models.length : data.providers.length
   const isModelMode = !!(data.models && data.models.length > 0)
+  const unconfigured = data.status === "unconfigured"
   return (
     <VStack
       alignment="leading"
       spacing={0}
       padding={{ top: 11, bottom: 11, leading: 13, trailing: 13 }}
       widgetBackground={THEME.bg}
+      widgetURL={unconfigured ? getConfigureURL() : undefined}
     >
       {/* 整卡顶栏 */}
       <HStack spacing={5} alignment="center">
@@ -762,12 +775,14 @@ function MediumMagpieWidget({ data }: { data: MagpieDashboardData }) {
 
 function LargeMagpieWidget({ data }: { data: MagpieDashboardData }) {
   const list = data.providers.slice(0, 4)
+  const unconfigured = data.status === "unconfigured"
   return (
     <VStack
       alignment="leading"
       spacing={4}
       padding={{ top: 12, bottom: 12, leading: 16, trailing: 16 }}
       widgetBackground={THEME.bg}
+      widgetURL={unconfigured ? getConfigureURL() : undefined}
     >
       {/* 顶栏 */}
       <HStack spacing={6} alignment="center">
