@@ -595,7 +595,7 @@ function MiniStat({
 }) {
   return (
     <VStack alignment="leading" spacing={1} frame={{ maxWidth: "infinity", alignment: "leading" }}>
-      <Text font={8.5} foregroundStyle={THEME.dim} lineLimit={1}>
+      <Text font={8.5} foregroundStyle={THEME.dim} lineLimit={1} minScaleFactor={0.8}>
         {label}
       </Text>
       <Text
@@ -613,9 +613,8 @@ function MiniStat({
 }
 
 function MediumMagpieWidget({ data }: { data: MagpieDashboardData }) {
-  const top3 = (data.models && data.models.length > 0 ? data.models : data.providers).slice(0, 3)
-  const totalGroups = data.models && data.models.length > 0 ? data.models.length : data.providers.length
-  const isModelMode = !!(data.models && data.models.length > 0)
+  const top3 = data.providers.slice(0, 3)
+  const totalGroups = data.providers.length
   const unconfigured = data.status === "unconfigured"
   return (
     <VStack
@@ -639,6 +638,22 @@ function MediumMagpieWidget({ data }: { data: MagpieDashboardData }) {
           {periodLabel(data.period)}
         </Text>
         <Spacer minLength={4} />
+        <HStack spacing={1.5} alignment="center">
+          <Text font={7.5} foregroundStyle={THEME.dim} lineLimit={1}>
+            少
+          </Text>
+          {HEATMAP_COLORS.map((color, idx) => (
+            <RoundedRectangle
+              key={`hdr-leg-${idx}`}
+              cornerRadius={1}
+              fill={color}
+              frame={{ width: 4.5, height: 4.5 }}
+            />
+          ))}
+          <Text font={7.5} foregroundStyle={THEME.dim} lineLimit={1}>
+            多
+          </Text>
+        </HStack>
         <Text font={8.5} foregroundStyle={THEME.dim} monospacedDigit lineLimit={1}>
           {formatUpdatedTime(data.updatedAt)}
         </Text>
@@ -692,7 +707,7 @@ function MediumMagpieWidget({ data }: { data: MagpieDashboardData }) {
 
           <Spacer minLength={7} />
 
-          {/* Top 3 模型占比：填满左下中段空白 */}
+          {/* 左下：Top 3 供应商占比 */}
           {top3.length > 0 ? (
             <VStack alignment="leading" spacing={4} frame={{ maxWidth: "infinity" }}>
               {top3.map((p, idx) => (
@@ -710,7 +725,7 @@ function MediumMagpieWidget({ data }: { data: MagpieDashboardData }) {
                       minScaleFactor={0.7}
                       allowsTightening={true}
                     >
-                      {isModelMode ? shortModelName(p.name) : shortProviderName(p.name)}
+                      {shortProviderName(p.name)}
                     </Text>
                     <Spacer minLength={2} />
                     <Text font={8.5} foregroundStyle={THEME.dim} monospacedDigit lineLimit={1}>
@@ -727,24 +742,24 @@ function MediumMagpieWidget({ data }: { data: MagpieDashboardData }) {
               ))}
               {totalGroups > top3.length ? (
                 <Text font={8} foregroundStyle={THEME.dim} lineLimit={1}>
-                  {`另 ${totalGroups - top3.length} 个${isModelMode ? "模型" : "供应商"}`}
+                  {`另 ${totalGroups - top3.length} 家供应商`}
                 </Text>
               ) : null}
             </VStack>
           ) : (
             <Text font={8.5} foregroundStyle={THEME.dim} monospacedDigit lineLimit={1}>
-              {`${totalGroups} 个${isModelMode ? "模型" : "供应商"}`}
+              {`${totalGroups} 家供应商`}
             </Text>
           )}
         </VStack>
 
-        {/* 右：左一指标 + 右下热力图 */}
+        {/* 右：4 指标 + 每日热力图 */}
         <VStack alignment="leading" spacing={0} frame={{ maxWidth: "infinity", maxHeight: "infinity" }}>
           {/* 右上：4 指标一行 */}
           <HStack spacing={6} alignment="top" frame={{ maxWidth: "infinity" }}>
             <MiniStat
-              label="请求"
-              value={`${data.calls}·${data.successRatePct.toFixed(0)}%`}
+              label={`请求 ${data.successRatePct.toFixed(0)}%`}
+              value={formatTokens(data.calls)}
               color={data.successRatePct >= 98 ? THEME.text : THEME.orange}
             />
             <MiniStat
@@ -766,7 +781,7 @@ function MediumMagpieWidget({ data }: { data: MagpieDashboardData }) {
 
           <Spacer minLength={6} />
 
-          {/* 右下：热力图（图例已在上方顶栏区域，节省高度） */}
+          {/* 右下：每日用量热力图（图例在上方顶栏） */}
           {data.status === "unconfigured" ? (
             <VStack alignment="center" frame={{ maxWidth: "infinity", maxHeight: "infinity" }}>
               <Text font={10.5} foregroundStyle={THEME.dim} lineLimit={2}>
